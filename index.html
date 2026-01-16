@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilot - Игра с большими выигрышами!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f1b33 0%, #1a2b4d 100%);
+            color: #fff;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 30px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Шапка */
+        header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px 0;
+            border-bottom: 2px solid #00a8ff;
+            box-shadow: 0 5px 15px rgba(0, 168, 255, 0.2);
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .logo {
+            font-size: 2.8rem;
+            color: #00a8ff;
+            animation: pulse 2s infinite;
+        }
+        
+        .logo-text {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #00a8ff, #00ff9d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(0, 168, 255, 0.5);
+        }
+        
+        .tagline {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #a0d2ff;
+            font-weight: 300;
+        }
+        
+        /* Основной контент */
+        .hero {
+            text-align: center;
+            padding: 40px 0 30px;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #ffcc00, #ff9900);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: #cce7ff;
+        }
+        
+        .highlight {
+            color: #ffcc00;
+            font-weight: bold;
+        }
+        
+        /* Карточки преимуществ */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(0, 168, 255, 0.2);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 168, 255, 0.3);
+            background: rgba(255, 255, 255, 0.12);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #00ff9d;
+        }
+        
+        .feature-card:nth-child(2) .feature-icon {
+            color: #ffcc00;
+        }
+        
+        .feature-card:nth-child(3) .feature-icon {
+            color: #ff6b9d;
+        }
+        
+        .feature-card:nth-child(4) .feature-icon {
+            color: #9d4dff;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: #00a8ff;
+        }
+        
+        .feature-card p {
+            color: #b8d6ff;
+        }
+        
+        /* Секция с кнопкой */
+        .cta-section {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            margin: 50px 0;
+            border: 2px solid rgba(0, 168, 255, 0.3);
+        }
+        
+        .cta-title {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #00ff9d;
+        }
+        
+        .cta-description {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #cce7ff;
+        }
+        
+        .telegram-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: linear-gradient(135deg, #0088cc, #00a8ff);
+            color: white;
+            padding: 18px 35px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 168, 255, 0.4);
+        }
+        
+        .telegram-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 168, 255, 0.6);
+            background: linear-gradient(135deg, #0077b3, #0097e6);
+        }
+        
+        .telegram-icon {
+            font-size: 1.8rem;
+        }
+        
+        .link-text {
+            font-size: 1.1rem;
+            margin-top: 15px;
+            color: #a0d2ff;
+            word-break: break-all;
+        }
+        
+        /* Секция с NFT и звездами */
+        .bonus-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 50px 0;
+            padding: 30px;
+            background: rgba(255, 215, 0, 0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .bonus-title {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #ffcc00;
+            text-align: center;
+        }
+        
+        .bonus-items {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .bonus-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 180px;
+        }
+        
+        .bonus-icon {
+            font-size: 3.5rem;
+            color: #ffcc00;
+            margin-bottom: 15px;
+        }
+        
+        .bonus-text {
+            font-size: 1.2rem;
+            color: #ffdd99;
+        }
+        
+        /* Футер */
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #88aadd;
+            font-size: 0.9rem;
+        }
+        
+        .warning {
+            color: #ff9966;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        /* Анимации */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .logo-text {
+                font-size: 2rem;
+            }
+            
+            .logo {
+                font-size: 2.2rem;
+            }
+            
+            .feature-card {
+                padding: 20px;
+            }
+            
+            .telegram-link {
+                padding: 15px 25px;
+                font-size: 1.2rem;
+            }
+            
+            .cta-title {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .bonus-items {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo-section">
+                <i class="fas fa-rocket logo floating"></i>
+                <div class="logo-text">PILOT</div>
+            </div>
+            <div class="tagline">Игра, где твои выигрыши взлетают до небес!</div>
+        </div>
+    </header>
+    
+    <main class="container">
+        <section class="hero">
+            <h1>Pilot - самая крутая игра с большими иксами!</h1>
+            <p>Присоединяйся к тысячам игроков, которые уже сорвали <span class="highlight">огромные выигрыши</span> в этой захватывающей игре. Только здесь ты найдешь все, что нужно для успеха!</p>
+        </section>
+        
+        <section class="features">
+            <div class="feature-card">
+                <i class="fas fa-chart-line feature-icon"></i>
+                <h3>ОГРОМНЫЕ ИКСЫ</h3>
+                <p>В Pilot всегда большие коэффициенты, которые приносят солидные выигрыши. Наши игроки регулярно получают выплаты с множителями x100, x500 и даже выше!</p>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-dice feature-icon"></i>
+                <h3>РОЛЛС - ЛЕГКО ВЫИГРАТЬ</h3>
+                <p>Уникальная система Роллс дает каждому игроку реальный шанс на победу. Простая механика, интуитивный интерфейс и высокие шансы на успех!</p>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-gift feature-icon"></i>
+                <h3>ПОДАРКИ КАЖДЫЙ ДЕНЬ</h3>
+                <p>Постоянные раздачи NFT, звезд и других бонусов! Каждый день игра радует своих участников щедрыми подарками и приятными сюрпризами.</p>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-weight-hanging feature-icon"></i>
+                <h3>ТОННЫ И ЗВЁЗДЫ</h3>
+                <p>Зарабатывай игровую валюту тоннами! Собирай звезды для повышения статуса и получения эксклюзивных привилегий в игре.</p>
+            </div>
+        </section>
+        
+        <section class="cta-section">
+            <h2 class="cta-title">Присоединяйся к Pilot прямо сейчас!</h2>
+            <p class="cta-description">Не упусти свой шанс сорвать огромный куш! Переходи по ссылке и начинай играть в самую щедрую и увлекательную игру. Регистрация занимает всего пару кликов!</p>
+            
+            <a href="http://t.me/pilotka/app" class="telegram-link" target="_blank">
+                <i class="fab fa-telegram telegram-icon"></i>
+                ИГРАТЬ В PILOT
+            </a>
+            
+            <div class="link-text">Ссылка для входа: http://t.me/pilotka/app</div>
+        </section>
+        
+        <section class="bonus-section">
+            <h2 class="bonus-title">БОНУСЫ, КОТОРЫЕ ТЕБЯ ЖДУТ</h2>
+            <div class="bonus-items">
+                <div class="bonus-item">
+                    <i class="fas fa-gem bonus-icon"></i>
+                    <div class="bonus-text">Эксклюзивные NFT</div>
+                </div>
+                <div class="bonus-item">
+                    <i class="fas fa-star bonus-icon"></i>
+                    <div class="bonus-text">Бесплатные звезды</div>
+                </div>
+                <div class="bonus-item">
+                    <i class="fas fa-coins bonus-icon"></i>
+                    <div class="bonus-text">Тонны игровой валюты</div>
+                </div>
+                <div class="bonus-item">
+                    <i class="fas fa-trophy bonus-icon"></i>
+                    <div class="bonus-text">Ежедневные награды</div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="container">
+        <p>© 2026 Pilot Game. Все права защищены.</p>
+        <p class="warning">Игра предназначена для аудитории старше 18 лет. Играйте ответственно.</p>
+    </footer>
+    
+    <script>
+        // Добавляем интерактивность для карточек
+        document.addEventListener('DOMContentLoaded', function() {
+            const featureCards = document.querySelectorAll('.feature-card');
+            const telegramLink = document.querySelector('.telegram-link');
+            
+            // Анимация при наведении на карточки
+            featureCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Анимация для кнопки Telegram
+            telegramLink.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+            });
+            
+            telegramLink.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+            
+            // Плавное появление элементов при загрузке
+            const elements = document.querySelectorAll('.feature-card, .hero, .cta-section, .bonus-section');
+            elements.forEach((el, index) => {
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+            
+            // Установка начального состояния для анимации
+            elements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            });
+        });
+    </script>
+</body>
+</html>
